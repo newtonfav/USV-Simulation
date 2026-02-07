@@ -6,6 +6,9 @@ export class DroneController extends DroneBoat {
   }
 
   status() {
+    if (!this.validateFirstCommand()) {
+      return;
+    }
     console.log(
       `Current drone position: ${this.position.x}, ${this.position.y}, ${this.position.f}`,
     );
@@ -22,6 +25,9 @@ export class DroneController extends DroneBoat {
   }
 
   sail() {
+    if (!this.validateFirstCommand()) {
+      return;
+    }
     switch (this.position.f) {
       case CardinalDirection.NORTH:
         this.position.y += 1;
@@ -51,6 +57,42 @@ export class DroneController extends DroneBoat {
   }
 
   port() {
-    this.resetPosition();
+    if (!this.validateFirstCommand()) {
+      return;
+    }
+    switch (this.position.f) {
+      case CardinalDirection.NORTH:
+        this.position.f = CardinalDirection.WEST;
+        break;
+      case CardinalDirection.WEST:
+        this.position.f = CardinalDirection.SOUTH;
+        break;
+      case CardinalDirection.SOUTH:
+        this.position.f = CardinalDirection.EAST;
+        break;
+      case CardinalDirection.EAST:
+        this.position.f = CardinalDirection.NORTH;
+        break;
+    }
+  }
+
+  starboard() {
+    if (!this.validateFirstCommand()) {
+      return;
+    }
+    switch (this.position.f) {
+      case CardinalDirection.NORTH:
+        this.position.f = CardinalDirection.EAST;
+        break;
+      case CardinalDirection.EAST:
+        this.position.f = CardinalDirection.SOUTH;
+        break;
+      case CardinalDirection.SOUTH:
+        this.position.f = CardinalDirection.WEST;
+        break;
+      case CardinalDirection.WEST:
+        this.position.f = CardinalDirection.NORTH;
+        break;
+    }
   }
 }

@@ -4,12 +4,8 @@ import { CardinalDirection } from "./droneBoat";
 console.log("Starting simulation...\n");
 
 const droneController = new DroneController();
-droneController.status();
-droneController.depart(2, 3, CardinalDirection.NORTH);
-droneController.status();
-
-// Invalid position
-droneController.depart(6, 3, CardinalDirection.NORTH);
+droneController.depart(0, 0, CardinalDirection.SOUTH);
+droneController.sail();
 droneController.status();
 
-console.log("\nSimulation finished");
+console.log("\nSimulation finished!");

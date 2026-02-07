@@ -32,6 +32,14 @@ export class DroneBoat {
     return true;
   }
 
+  validateFirstCommand() {
+    if (this.position.f === null) {
+      console.log("Invalid first command");
+      return false;
+    }
+    return true;
+  }
+
   getTestingArea() {
     return this.maxY * this.maxX;
   }
