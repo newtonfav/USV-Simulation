@@ -10,14 +10,14 @@ export class DroneController extends DroneBoat {
       return;
     }
     console.log(
-      `Current drone position: ${this.position.x}, ${this.position.y}, ${this.position.f}`,
+      `Current drone position: ${this.position.x}, ${this.position.y * -1}, ${this.position.f}`,
     );
     return this.position;
   }
 
   depart(x: number, y: number, f: CardinalDirection) {
     this.position.x = x;
-    this.position.y = y;
+    this.position.y = y * -1; // Invert y axis internalley
     this.position.f = f;
     if (!this.validateStaysWithinTestingArea()) {
       this.resetPosition();

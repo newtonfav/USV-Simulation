@@ -12,7 +12,7 @@ interface IDronePosition {
 }
 
 export class DroneBoat {
-  private maxY = -5;
+  private maxY = 5;
   private maxX = 5;
   protected position: IDronePosition = {
     x: 0,
@@ -25,7 +25,7 @@ export class DroneBoat {
       console.log("Drone is not allowed to leave testing area");
       return false;
     }
-    if (this.position.y > 0 || this.position.y < this.maxY) {
+    if (this.position.y > 0 || this.position.y <= -this.maxY) {
       console.log("Drone is not allowed to leave testing area");
       return false;
     }

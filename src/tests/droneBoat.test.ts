@@ -9,7 +9,7 @@ describe("DRONEBOAT", () => {
 
   it("Should have a testing area of 5m length and width", () => {
     const droneBoat = new DroneBoat();
-    expect(droneBoat.getTestingArea()).toBe(-25);
+    expect(droneBoat.getTestingArea()).toBe(25);
   });
 });
 
@@ -25,7 +25,7 @@ describe("DEPART", () => {
 
   it("Should update drone position", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(2, -3, CardinalDirection.NORTH);
+    dronBoat.depart(2, 3, CardinalDirection.NORTH);
     expect(dronBoat.status()).toEqual({
       x: 2,
       y: -3,
@@ -47,7 +47,7 @@ describe("DEPART", () => {
 
   it("Should not go outside the testing area", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(3, 1, CardinalDirection.NORTH);
+    dronBoat.depart(3, 6, CardinalDirection.NORTH);
     expect(dronBoat.status()).toBeUndefined();
   });
 });
@@ -55,28 +55,28 @@ describe("DEPART", () => {
 describe("SAIL", () => {
   it("Should move 1m forward from NORTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.NORTH);
+    dronBoat.depart(1, 1, CardinalDirection.NORTH);
     dronBoat.sail();
     expect(dronBoat.status()?.y).toBe(0);
   });
 
   it("Should move 1m forward from WEST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.WEST);
+    dronBoat.depart(1, 1, CardinalDirection.WEST);
     dronBoat.sail();
     expect(dronBoat.status()?.x).toBe(0);
   });
 
   it("Should move 1m forward from SOUTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.SOUTH);
+    dronBoat.depart(1, 1, CardinalDirection.SOUTH);
     dronBoat.sail();
     expect(dronBoat.status()?.y).toBe(-2);
   });
 
   it("Should move 1m forward from EAST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.EAST);
+    dronBoat.depart(1, 1, CardinalDirection.EAST);
     dronBoat.sail();
     expect(dronBoat.status()?.x).toBe(2);
   });
@@ -85,7 +85,7 @@ describe("SAIL", () => {
 describe("STATUS", () => {
   it("Should return the current position", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.NORTH);
+    dronBoat.depart(1, 1, CardinalDirection.NORTH);
     expect(dronBoat.status()).toEqual({
       x: 1,
       y: -1,
@@ -97,28 +97,28 @@ describe("STATUS", () => {
 describe("PORT", () => {
   it("Should rotate 90 degrees left from NORTH to WEST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.NORTH);
+    dronBoat.depart(1, 1, CardinalDirection.NORTH);
     dronBoat.port();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.WEST);
   });
 
   it("Should rotate 90 degrees left from WEST to SOUTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.WEST);
+    dronBoat.depart(1, 1, CardinalDirection.WEST);
     dronBoat.port();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.SOUTH);
   });
 
   it("Should rotate 90 degrees left from SOUTH to EAST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.SOUTH);
+    dronBoat.depart(1, 1, CardinalDirection.SOUTH);
     dronBoat.port();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.EAST);
   });
 
   it("Should rotate 90 degrees left from EAST to NORTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.EAST);
+    dronBoat.depart(1, 1, CardinalDirection.EAST);
     dronBoat.port();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.NORTH);
   });
@@ -127,28 +127,28 @@ describe("PORT", () => {
 describe("STARBOARD", () => {
   it("Should rotate 90 degrees right from NORTH to EAST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.NORTH);
+    dronBoat.depart(1, 1, CardinalDirection.NORTH);
     dronBoat.starboard();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.EAST);
   });
 
   it("Should rotate 90 degrees right from EAST to SOUTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.EAST);
+    dronBoat.depart(1, 1, CardinalDirection.EAST);
     dronBoat.starboard();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.SOUTH);
   });
 
   it("Should rotate 90 degrees right from SOUTH to WEST", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.SOUTH);
+    dronBoat.depart(1, 1, CardinalDirection.SOUTH);
     dronBoat.starboard();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.WEST);
   });
 
   it("Should rotate 90 degrees right from WEST to NORTH", () => {
     const dronBoat = new DroneController();
-    dronBoat.depart(1, -1, CardinalDirection.WEST);
+    dronBoat.depart(1, 1, CardinalDirection.WEST);
     dronBoat.starboard();
     expect(dronBoat.status()?.f).toBe(CardinalDirection.NORTH);
   });
